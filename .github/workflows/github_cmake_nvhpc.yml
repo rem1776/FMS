@@ -44,10 +44,10 @@ jobs:
         spack compiler find "${NVHPC_PREFIX}"/Linux_x86_64/*/compilers/bin
         NVHPC_HASH="$(spack find --format '{hash}' nvhpc)"
         spack install \
-          "libyaml %/${NVHPC_HASH}" \
-          "netcdf-fortran %/${NVHPC_HASH}" \
-          "netcdf-c %/${NVHPC_HASH} ^c-blosc %/${NVHPC_HASH} cflags='-std=c11'"
-        spack view symlink /opt/view nvhpc "netcdf-fortran %/${NVHPC_HASH}" "netcdf-c %/${NVHPC_HASH}" "libyaml %/${NVHPC_HASH}"
+          "libyaml %nvhpc/${NVHPC_HASH}" \
+          "netcdf-fortran %nvhpc/${NVHPC_HASH}" \
+          "netcdf-c %nvhpc/${NVHPC_HASH} ^c-blosc %nvhpc/${NVHPC_HASH} cflags='-std=c11'"
+        spack view symlink /opt/view nvhpc "netcdf-fortran %nvhpc/${NVHPC_HASH}" "netcdf-c %nvhpc/${NVHPC_HASH}" "libyaml %nvhpc/${NVHPC_HASH}"
     - name: Configure
       run: |
         . /home/runner/work/FMS/FMS/spack/share/spack/setup-env.sh
