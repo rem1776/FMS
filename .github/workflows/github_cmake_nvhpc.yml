@@ -42,12 +42,12 @@ jobs:
         spack install nvhpc+mpi
         NVHPC_PREFIX="$(spack location -i nvhpc)"
         spack compiler find "${NVHPC_PREFIX}"/Linux_x86_64/*/compilers/bin
-        spack compilers
+        NVHPC_HASH="$(spack find --format '{hash}' nvhpc)"
         spack install \
-          libyaml%nvhpc \
-          netcdf-fortran%nvhpc \
-          netcdf-c%nvhpc ^c-blosc%nvhpc cflags="-std=c11"
-        spack view symlink /opt/view nvhpc netcdf-fortran%nvhpc netcdf-c%nvhpc libyaml%nvhpc
+          "libyaml %/${NVHPC_HASH}" \
+          "netcdf-fortran %/${NVHPC_HASH}" \
+          "netcdf-c %/${NVHPC_HASH} ^c-blosc %/${NVHPC_HASH} cflags='-std=c11'"
+        spack view symlink /opt/view nvhpc "netcdf-fortran %/${NVHPC_HASH}" "netcdf-c %/${NVHPC_HASH}" "libyaml %/${NVHPC_HASH}"
     - name: Configure
       run: |
         . /home/runner/work/FMS/FMS/spack/share/spack/setup-env.sh
