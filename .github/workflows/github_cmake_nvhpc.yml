@@ -40,7 +40,9 @@ jobs:
       if: steps.cache.outputs.cache-hit != 'true'
       run: |
         spack install nvhpc+mpi
-        spack compiler find "$(spack location -i nvhpc)"
+        NVHPC_PREFIX="$(spack location -i nvhpc)"
+        spack compiler find "${NVHPC_PREFIX}"/Linux_x86_64/*/compilers/bin
+        spack compilers
         spack install \
           libyaml%nvhpc \
           netcdf-fortran%nvhpc \
